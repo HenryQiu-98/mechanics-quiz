@@ -1,7 +1,7 @@
-const CACHE = 'mechanics-quiz-32bd13eeca85';
+const CACHE = 'mechanics-quiz-11184d0ce592';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith('mechanics-quiz-') && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
